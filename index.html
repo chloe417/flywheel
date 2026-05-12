@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<title>Dream Inc. Flywheel — Media → B2B → Consumer</title>
+<style>
+  :root {
+    --bg: #15110F;
+    --bg2: #221C19;
+    --bg3: #2D2520;
+    --ink: #F5EBE2;
+    --muted: #9B8A7E;
+    --dream: #DC4E33;   /* Media — brand orange-red */
+    --help:  #E8C9B5;   /* B2B — warm cream */
+    --merch: #8B2A14;   /* Consumer — deep burgundy */
+    --line:  #5C3F36;
+    --gold:  #E8D0A0;   /* DreamPoints */
+    --glow:  rgba(255,235,220,0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(1200px 800px at 50% 40%, #2A1F1A 0%, var(--bg) 60%, #0A0807 100%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+    min-height: 100vh;
+  }
+  header { text-align: center; padding: 32px 20px 8px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: 0.2px; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+  }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  .stage {
+    background: var(--bg2);
+    border: 1px solid var(--bg3);
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.55), inset 0 1px 0 var(--glow);
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  /* Dream Inc parent card above the flywheel */
+  .parent-wrap { display: flex; flex-direction: column; align-items: center; margin: 6px 0 0; position: relative; }
+  .parent-card {
+    background: linear-gradient(135deg, var(--bg3) 0%, var(--bg2) 100%);
+    border: 1px solid var(--dream);
+    border-radius: 14px;
+    padding: 14px 26px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    position: relative;
+    z-index: 2;
+  }
+  .parent-card:hover {
+    transform: translateY(-2px);
+    border-color: #FF6E4F;
+    box-shadow: 0 14px 40px rgba(220, 78, 51, 0.35), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+  .parent-badge { font-size: 10px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+  .parent-name { font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: 0.3px; }
+  .parent-tag { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .parent-connector { width: 2px; height: 28px; background: linear-gradient(180deg, var(--dream) 0%, transparent 100%); }
+  .parent-bracket { width: 70%; max-width: 420px; height: 14px; border: 2px solid var(--dream); border-bottom: none; border-radius: 14px 14px 0 0; margin-top: -6px; opacity: 0.5; }
+
+  .node circle {
+    cursor: pointer;
+    transition: transform .25s ease, filter .25s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,0.55));
+  }
+  .node:hover circle { transform: scale(1.05); }
+  .node text { pointer-events: none; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+  .node .sub { font-weight: 500; opacity: 0.75; font-size: 11px; }
+
+  .arrow { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 10 10; }
+  .arrow.flow { stroke: var(--dream); stroke-width: 5; animation: dash 2.2s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -200; } }
+
+  /* Pulsing center orbs */
+  .dp-core, .df-core {
+    animation: pulse 2.6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .dp-core { fill: url(#dpGradient); filter: drop-shadow(0 0 24px rgba(232, 208, 160, 0.55)); }
+  .df-core { fill: url(#dfGradient); filter: drop-shadow(0 0 24px rgba(220, 78, 51, 0.6)); animation-delay: 1.3s; }
+  .dp-text { text-anchor: middle; font-weight: 800; pointer-events: none; }
+  .center-orb { cursor: pointer; }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.06); }
+  }
+
+  /* Earn badges */
+  .earn { cursor: pointer; }
+  .earn circle {
+    fill: var(--gold);
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 10px rgba(232, 208, 160, 0.7));
+    transition: transform .2s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .earn:hover circle { transform: scale(1.18); }
+  .earn text { fill: var(--bg); text-anchor: middle; dominant-baseline: middle; font-weight: 800; font-size: 12px; pointer-events: none; }
+  .earn .label { fill: var(--gold); font-size: 11px; font-weight: 700; text-anchor: middle; }
+
+  .legend { display: flex; gap: 16px; justify-content: center; margin: 8px 0 0; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+  .panel {
+    background: var(--bg2);
+    border: 1px solid var(--bg3);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.55), inset 0 1px 0 var(--glow);
+    min-height: 220px;
+  }
+  .panel h2 { margin: 0 0 4px; font-size: 20px; }
+  .panel .role { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; }
+  .panel p { color: var(--ink); line-height: 1.55; font-size: 14px; margin: 0 0 12px; }
+  .panel .feeds { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--bg3); color: var(--muted); font-size: 12px; }
+  .panel .feeds strong { color: var(--ink); font-weight: 600; }
+
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .controls button {
+    background: var(--bg3); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 10px;
+    padding: 9px 14px; font-size: 13px; cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+    font-family: inherit;
+  }
+  .controls button:hover { background: #3A2D26; }
+  .controls button.active { background: linear-gradient(135deg, var(--dream), #FF6E4F); border-color: transparent; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(15, 12, 10, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    animation: fadeIn .25s ease;
+  }
+  .modal-backdrop.open { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: linear-gradient(180deg, var(--bg3) 0%, var(--bg2) 100%);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 50px 120px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);
+    width: min(560px, 92vw);
+    max-height: 92vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 30px 32px 28px;
+    position: relative;
+    animation: pop .3s cubic-bezier(.2,.9,.35,1.2);
+  }
+  @keyframes pop { from { transform: scale(.9) translateY(20px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+  .modal-close {
+    position: absolute; top: 14px; right: 14px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s ease, transform .15s ease;
+  }
+  .modal-close:hover { background: #3A2D26; transform: rotate(90deg); }
+
+  .modal-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: var(--bg);
+    margin-bottom: 14px;
+  }
+  .modal h2 { margin: 0 0 6px; font-size: 30px; font-weight: 800; color: var(--ink); }
+  .modal .subtitle { color: var(--muted); margin: 0 0 22px; font-size: 14px; }
+  .modal h3 { color: var(--ink); margin: 22px 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 1.2px; }
+  .modal p { color: var(--ink); line-height: 1.6; font-size: 14px; margin: 0 0 12px; }
+  .modal ul { margin: 0 0 6px; padding: 0; list-style: none; }
+  .modal ul li {
+    color: var(--ink);
+    padding: 9px 0 9px 28px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.4;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .modal ul li:last-child { border-bottom: none; }
+  .modal ul li::before {
+    content: "";
+    position: absolute;
+    left: 4px; top: 14px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--accent, var(--dream));
+    box-shadow: 0 0 12px var(--accent, var(--dream));
+  }
+  .modal .dp-row {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(232, 208, 160, 0.08);
+    border: 1px solid rgba(232, 208, 160, 0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 8px;
+  }
+  .modal .dp-row .coin {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFF1CF, #E8D0A0 60%, #B8985E);
+    display: flex; align-items: center; justify-content: center;
+    color: #3a2e0a;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(232, 208, 160, 0.5);
+  }
+  .modal .dp-row .copy { color: var(--ink); font-size: 13px; line-height: 1.5; }
+
+  /* Business cards */
+  .biz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  @media (max-width: 480px) { .biz-grid { grid-template-columns: 1fr; } }
+  .biz-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 14px 12px;
+    cursor: pointer;
+    transition: transform .18s ease, background .2s ease, border-color .2s ease;
+    text-align: left;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .biz-card:hover { transform: translateY(-2px); background: rgba(255,255,255,0.08); border-color: var(--accent, var(--dream)); }
+  .biz-card .biz-name { font-size: 14px; font-weight: 700; color: var(--ink); margin: 0 0 3px; display: flex; align-items: center; gap: 6px; }
+  .biz-card .biz-name::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent, var(--dream)); box-shadow: 0 0 8px var(--accent, var(--dream)); }
+  .biz-card .biz-tag { font-size: 11px; color: var(--muted); margin: 0; line-height: 1.4; }
+
+  /* Org chart */
+  .org-chart { margin-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .org-chart-top { margin-top: 0; }
+  .org-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; position: relative; width: 100%; }
+  .org-row::before { content: ""; position: absolute; top: -16px; left: 50%; width: 1px; height: 16px; background: var(--line); }
+  .org-row:first-child::before { display: none; }
+  .org-card {
+    background: rgba(220, 78, 51, 0.08);
+    border: 1px solid rgba(220, 78, 51, 0.4);
+    border-radius: 10px;
+    padding: 10px 12px;
+    min-width: 110px;
+    text-align: center;
+    flex: 0 0 auto;
+  }
+  .org-card .org-name { font-size: 13px; font-weight: 700; color: var(--ink); margin: 0 0 2px; }
+  .org-card .org-role { font-size: 10px; color: var(--muted); margin: 0; line-height: 1.3; }
+  .dream-inc-org .org-card { background: rgba(232, 208, 160, 0.08); border-color: rgba(232, 208, 160, 0.4); }
+
+  /* Pod-based org chart (DreamMedia) */
+  .pods-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: 0; width: 100%;
+  }
+  .pods-wrap .top-lead { display: flex; flex-direction: column; align-items: center; margin-bottom: 0; }
+  .pods-wrap .top-lead::after { display: none; }
+  .pod-branches {
+    width: 100%; max-width: 720px; height: 44px;
+    display: block; margin: 4px 0 8px;
+  }
+  .pod-branches line { stroke: var(--dream); stroke-width: 2; opacity: 0.55; }
+  .pods-row {
+    display: flex; gap: 28px; width: 100%; justify-content: center; align-items: flex-start; flex-wrap: wrap;
+    position: relative; padding-top: 0;
+  }
+  .pod {
+    position: relative;
+    background: transparent;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    min-width: 200px;
+    flex: 0 1 auto;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .pod-title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px;
+    color: var(--dream); font-weight: 700; margin: 0 0 4px;
+  }
+  .pod-lead, .pod-side { display: flex; flex-direction: column; align-items: center; }
+  .pod-reports { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .pod .org-card { min-width: 90px; max-width: 130px; }
+  /* Flat pod: members all in one horizontal row, no borders / dividers */
+  .flat-pod {
+    width: 100%; max-width: 720px;
+    background: transparent;
+    border: none;
+    padding: 8px 0 0;
+  }
+  .flat-pod .pod-title { color: var(--dream); }
+  .pod-members {
+    display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+  }
+  .pod-members .org-card { min-width: 78px; max-width: 110px; padding: 8px 10px; }
+
+  /* Cluster-based org chart (HelpBnk) — fits at a glance */
+  .cluster-wrap {
+    width: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 8px 4px 16px;
+  }
+  .cluster-ceo {
+    background: linear-gradient(135deg, rgba(220, 78, 51, 0.30), rgba(220, 78, 51, 0.15));
+    border: 1px solid rgba(220, 78, 51, 0.7);
+    border-radius: 10px;
+    padding: 10px 18px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(220, 78, 51, 0.25);
+    min-width: 180px;
+  }
+  .cluster-ceo .org-name { font-size: 15px; font-weight: 800; }
+  .cluster-ceo .org-role { font-size: 10px; opacity: 0.85; margin-top: 2px; }
+  .cluster-stem { width: 1px; height: 18px; background: rgba(245, 235, 226, 0.2); margin: 4px 0 12px; }
+  .cluster-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+  }
+  @media (max-width: 900px) { .cluster-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .cluster-grid { grid-template-columns: 1fr; } }
+  .cluster-card {
+    background: var(--bg3);
+    border: 1px solid rgba(245, 235, 226, 0.10);
+    border-radius: 10px;
+    padding: 10px 10px 6px;
+    transition: border-color .2s ease;
+    min-width: 0;
+  }
+  .cluster-card:hover { border-color: rgba(220, 78, 51, 0.5); }
+  .cluster-head {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(245, 235, 226, 0.08);
+  }
+  .cluster-head .cluster-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .cluster-head .cluster-role { font-size: 9.5px; opacity: 0.7; margin-top: 2px; line-height: 1.3; }
+  .cluster-list { list-style: none; padding: 0; margin: 0; }
+  .cluster-list.depth-2 { margin-left: 12px; padding-left: 8px; border-left: 1px dashed rgba(245, 235, 226, 0.1); margin-top: 4px; }
+  .cluster-list.depth-3 { margin-left: 10px; padding-left: 6px; border-left: 1px dashed rgba(245, 235, 226, 0.08); }
+  .cluster-item {
+    padding: 4px 0;
+    position: relative;
+  }
+  .cluster-item .cluster-name { font-size: 11.5px; font-weight: 600; color: var(--ink); }
+  .cluster-item .cluster-role { font-size: 9px; opacity: 0.6; line-height: 1.3; margin-top: 1px; }
+  .cluster-item:hover .cluster-name { color: #FF8F73; }
+
+  /* (legacy tree styles — kept for compatibility, no longer used by HelpBnk) */
+  .tree-wrap {
+    width: 100%;
+    overflow-x: auto;
+    padding: 16px 12px 20px;
+    display: flex;
+    justify-content: center;
+  }
+  .tree-wrap::-webkit-scrollbar { height: 8px; }
+  .tree-wrap::-webkit-scrollbar-thumb { background: rgba(220, 78, 51, 0.3); border-radius: 4px; }
+  .tree-node {
+    display: flex; flex-direction: column; align-items: center;
+    flex: 0 0 auto;
+    position: relative;
+  }
+  .tree-card {
+    width: 110px;
+    padding: 6px 8px;
+    text-align: center;
+    background: var(--bg3);
+    border: 1px solid rgba(245, 235, 226, 0.12);
+    border-radius: 6px;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+  .tree-card:hover {
+    transform: translateY(-1px);
+    border-color: rgba(220, 78, 51, 0.6);
+    background: rgba(220, 78, 51, 0.10);
+  }
+  .tree-card .org-name { font-size: 11px; font-weight: 600; line-height: 1.25; margin: 0; }
+  .tree-card .org-role { font-size: 9px; line-height: 1.3; opacity: 0.7; margin-top: 2px; }
+  /* CEO at the top — distinct */
+  .tree-card.depth-0 {
+    width: 160px;
+    background: linear-gradient(135deg, rgba(220, 78, 51, 0.30), rgba(220, 78, 51, 0.15));
+    border-color: rgba(220, 78, 51, 0.7);
+    padding: 10px 14px;
+    box-shadow: 0 4px 14px rgba(220, 78, 51, 0.25);
+  }
+  .tree-card.depth-0 .org-name { font-size: 14px; font-weight: 800; }
+  .tree-card.depth-0 .org-role { font-size: 10px; opacity: 0.85; }
+  /* Direct reports — subtly emphasized */
+  .tree-card.depth-1 {
+    width: 120px;
+    background: rgba(245, 235, 226, 0.04);
+    border-color: rgba(220, 78, 51, 0.35);
+  }
+  .tree-card.depth-1 .org-name { font-size: 12px; font-weight: 700; }
+  /* Connectors — neutral, thin */
+  .tree-node:has(> .tree-children)::after {
+    content: ""; width: 1px; height: 14px;
+    background: rgba(245, 235, 226, 0.18);
+  }
+  .tree-children {
+    display: flex; gap: 8px; padding-top: 14px;
+    position: relative;
+  }
+  .tree-children:has(> .tree-node + .tree-node)::before {
+    content: ""; position: absolute;
+    top: 0; left: 14%; right: 14%;
+    height: 1px; background: rgba(245, 235, 226, 0.18);
+  }
+  .tree-children > .tree-node::before {
+    content: ""; position: absolute;
+    top: -14px; left: 50%; transform: translateX(-50%);
+    width: 1px; height: 14px; background: rgba(245, 235, 226, 0.18);
+  }
+  .tree-children:not(:has(> .tree-node + .tree-node)) > .tree-node::before { display: none; }
+  /* compact deep nesting */
+  .tree-children .tree-children { gap: 6px; padding-top: 12px; }
+  .tree-children .tree-children::before { top: 0; }
+  .tree-children .tree-children > .tree-node::before { top: -12px; height: 12px; }
+  .creative-pod { flex-direction: row; align-items: flex-start; gap: 14px; }
+  .creative-pod .pod-side-col {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding-right: 12px; border-right: 1px dashed rgba(220, 78, 51, 0.3);
+  }
+  .creative-pod .pod-main-col { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .pair-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .pair {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .pair .org-card { min-width: 78px; max-width: 110px; padding: 8px 10px; }
+  .pair-arrow {
+    width: 1px; height: 10px;
+    background: rgba(220, 78, 51, 0.4);
+  }
+  /* When showing Dream Inc / tree org, give the modal more room */
+  .modal.wide-org { width: min(1200px, 98vw); }
+  /* Layout: main chart + advisory cluster side by side */
+  .di-layout { display: flex; align-items: flex-start; gap: 24px; width: 100%; }
+  .di-main { flex: 1 1 auto; min-width: 0; }
+  .di-main .org-row { flex-wrap: wrap; }
+  .di-main .org-card { min-width: 96px; max-width: 130px; }
+  .advisory-cluster {
+    flex: 0 0 auto; width: 168px;
+    background: rgba(232, 208, 160, 0.08);
+    border: 1px solid rgba(232, 208, 160, 0.35);
+    border-radius: 12px; padding: 12px;
+    align-self: flex-start;
+  }
+  .advisory-title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px;
+    color: #E8D0A0; font-weight: 700; margin: 0 0 4px; text-align: center;
+  }
+  .advisory-sub { font-size: 10px; color: var(--muted); text-align: center; margin: 0 0 10px; }
+  .advisory-card {
+    background: rgba(232, 208, 160, 0.10);
+    border: 1px solid rgba(232, 208, 160, 0.4);
+    border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; text-align: center;
+  }
+  .advisory-card:last-child { margin-bottom: 0; }
+  .advisory-card .adv-name { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+  .advisory-card .adv-role { font-size: 10px; color: var(--muted); }
+  @media (max-width: 700px) {
+    .di-layout { flex-direction: column; }
+    .advisory-cluster { width: 100%; }
+  }
+
+  .org-button, .share-button {
+    margin-top: 10px;
+    border: none;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-block;
+    transition: transform .15s ease, box-shadow .2s ease;
+  }
+  .org-button {
+    background: linear-gradient(135deg, var(--dream), #FF6E4F);
+    box-shadow: 0 6px 20px rgba(220, 78, 51, 0.4);
+  }
+  .org-button:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(220, 78, 51, 0.55); }
+  .share-button { background: linear-gradient(135deg, var(--gold), #C0A06A); color: var(--bg); margin-left: 8px; box-shadow: 0 6px 20px rgba(232, 208, 160, 0.3); }
+  .share-button:hover { transform: translateY(-1px); }
+  .share-button.copied { background: linear-gradient(135deg, #2fbf71, #1ea85d); color: var(--ink); }
+
+  .modal-back {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    width: fit-content;
+  }
+  .modal-back:hover { color: var(--ink); }
+
+  .modal.org-mode .modal-badge,
+  .modal.org-mode #modal-title,
+  .modal.org-mode #modal-subtitle { display: none; }
+  .modal.org-mode { padding: 40px 16px 16px; }
+  .org-back-bottom { padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--bg3); width: 100%; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>The Dream Inc. Flywheel</h1>
+  <p>Media → B2B → Consumer → back to Media. Click any element to explore.</p>
+</header>
+
+<div class="layout">
+  <div class="stage">
+    <!-- Dream Inc. parent card -->
+    <div class="parent-wrap">
+      <div class="parent-card" id="parent-card" data-key="dreaminc" role="button" tabindex="0">
+        <div class="parent-badge">Parent Company — owns & oversees the flywheel</div>
+        <div class="parent-name">Dream Inc.</div>
+        <div class="parent-tag">Click to see the org chart</div>
+      </div>
+      <div class="parent-connector"></div>
+      <div class="parent-bracket"></div>
+    </div>
+
+    <svg viewBox="0 0 600 600" role="img" aria-label="Flywheel diagram">
+      <defs>
+        <radialGradient id="dpGradient" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"  stop-color="#FFF1CF" />
+          <stop offset="60%" stop-color="#E8D0A0" />
+          <stop offset="100%" stop-color="#B8985E" />
+        </radialGradient>
+        <radialGradient id="dfGradient" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"  stop-color="#FF8F73" />
+          <stop offset="60%" stop-color="#DC4E33" />
+          <stop offset="100%" stop-color="#8B2A14" />
+        </radialGradient>
+      </defs>
+
+      <!-- Cycle arcs -->
+      <path class="arrow" d="M 360 130 Q 540 240 470 430" />
+      <path class="arrow" d="M 430 480 Q 300 560 170 480" />
+      <path class="arrow" d="M 130 430 Q 60 240 240 130" />
+
+      <path class="arrow flow" d="M 360 130 Q 540 240 470 430" />
+      <path class="arrow flow" d="M 430 480 Q 300 560 170 480" />
+      <path class="arrow flow" d="M 130 430 Q 60 240 240 130" />
+
+      <!-- Arrowheads -->
+      <path d="M 460 410 L 470 430 L 450 432" fill="none" stroke="#DC4E33" stroke-width="5" stroke-linecap="round" />
+      <path d="M 190 490 L 170 480 L 184 462" fill="none" stroke="#DC4E33" stroke-width="5" stroke-linecap="round" />
+      <path d="M 232 152 L 240 130 L 260 140" fill="none" stroke="#DC4E33" stroke-width="5" stroke-linecap="round" />
+
+      <!-- Center: DreamPoints + DreamerFund -->
+      <g id="dp-core-group" class="center-orb" data-key="dreampoints" tabindex="0">
+        <circle class="dp-core" cx="258" cy="300" r="37" />
+        <text x="258" y="295" class="dp-text" font-size="10" fill="#3a2e0a">Dream</text>
+        <text x="258" y="308" class="dp-text" font-size="10" fill="#3a2e0a">Points</text>
+      </g>
+      <g id="df-core-group" class="center-orb" data-key="dreamerfund" tabindex="0">
+        <circle class="df-core" cx="342" cy="300" r="37" />
+        <text x="342" y="295" class="dp-text" font-size="10" fill="#FFFFFF">Dreamer</text>
+        <text x="342" y="308" class="dp-text" font-size="10" fill="#FFFFFF">Fund</text>
+      </g>
+
+      <!-- 10% rule label -->
+      <g pointer-events="none">
+        <rect x="180" y="350" width="240" height="28" rx="14" fill="rgba(220, 78, 51, 0.15)" stroke="#DC4E33" stroke-width="1" />
+        <text x="300" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#FF8F73" letter-spacing="0.5">
+          10% of profits → DreamerFund
+        </text>
+      </g>
+
+      <!-- Earn badges -->
+      <g class="earn" data-key="earn1">
+        <circle cx="510" cy="265" r="20" />
+        <text x="510" y="266" font-size="14">+</text>
+        <text x="510" y="232" class="label">watch / share</text>
+      </g>
+      <g class="earn" data-key="earn2">
+        <circle cx="300" cy="555" r="20" />
+        <text x="300" y="556" font-size="14">+</text>
+        <text x="300" y="592" class="label">refer / partner</text>
+      </g>
+      <g class="earn" data-key="earn3">
+        <circle cx="90" cy="265" r="20" />
+        <text x="90" y="266" font-size="14">+</text>
+        <text x="90" y="232" class="label">buy / wear</text>
+      </g>
+
+      <!-- Sector nodes -->
+      <g class="node" id="node-dream" data-key="dream" style="color: var(--dream)" transform="translate(300,110)">
+        <circle r="80" fill="#DC4E33" />
+        <text y="-6" font-size="22" fill="#FFFFFF">Media</text>
+        <text y="14" class="sub" fill="#FFFFFF">Entry point</text>
+      </g>
+
+      <g class="node" id="node-help" data-key="help" style="color: var(--help)" transform="translate(450,460)">
+        <circle r="80" fill="#E8C9B5" />
+        <text y="-6" font-size="22" fill="#15110F">B2B</text>
+        <text y="14" class="sub" fill="#15110F">Engagement</text>
+      </g>
+
+      <g class="node" id="node-merch" data-key="merch" style="color: var(--merch)" transform="translate(150,460)">
+        <circle r="80" fill="#8B2A14" />
+        <text y="-6" font-size="22" fill="#FFFFFF">Consumer</text>
+        <text y="14" class="sub" fill="#FFFFFF">Brand awareness</text>
+      </g>
+    </svg>
+
+    <div class="legend">
+      <span><i style="background:var(--dream)"></i>Media — entry</span>
+      <span><i style="background:var(--help)"></i>B2B — engagement</span>
+      <span><i style="background:var(--merch)"></i>Consumer — brand awareness</span>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <span class="modal-badge" id="modal-badge"></span>
+      <h2 id="modal-title"></h2>
+      <p class="subtitle" id="modal-subtitle"></p>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="role" id="role">click a node</div>
+    <h2 id="title">Explore the flywheel</h2>
+    <p id="desc">Each sector feeds the next. As one grows, it accelerates the others — that's what makes it a flywheel rather than a one-way funnel.</p>
+    <div class="feeds" id="feeds"></div>
+    <div class="controls">
+      <button data-key="dream">Media</button>
+      <button data-key="help">B2B</button>
+      <button data-key="merch">Consumer</button>
+    </div>
+  </aside>
+</div>
+
+<script>
+  const data = {
+    dream: { role: "Entry Point", title: "Media", desc: "The top of the funnel. The Media sector attracts attention through content, storytelling, and reach. DreamMedia operates inside this sector.", feeds: "Feeds <strong>B2B</strong> with new users discovered through media exposure." },
+    help:  { role: "Engagement Layer", title: "B2B", desc: "Where audiences become business. B2B converts attention into partnerships, deals, and recurring relationships.", feeds: "Feeds <strong>Consumer</strong> with engaged partners and a warmed-up community." },
+    merch: { role: "Brand Awareness & Loop-back", title: "Consumer", desc: "Where loyalty becomes brand awareness. Turns the community into advocates whose visibility loops back into Media.", feeds: "Feeds <strong>Media</strong> by amplifying brand awareness — closing the flywheel." },
+    earn1: { role: "★ DreamPoints earned", title: "Watch & Share", desc: "Users earn DreamPoints for engaging with Media content as they cross into the B2B sector.", feeds: "Earned on the path: <strong>Media → B2B</strong>." },
+    earn2: { role: "★ DreamPoints earned", title: "Refer & Partner", desc: "Users earn DreamPoints for activating relationships — referrals and partnerships in the B2B layer.", feeds: "Earned on the path: <strong>B2B → Consumer</strong>." },
+    earn3: { role: "★ DreamPoints earned", title: "Buy & Wear", desc: "Users earn DreamPoints by buying consumer products and amplifying them — closing the loop back to Media.", feeds: "Earned on the path: <strong>Consumer → Media</strong>." }
+  };
+
+  const panel = {
+    role: document.getElementById("role"),
+    title: document.getElementById("title"),
+    desc: document.getElementById("desc"),
+    feeds: document.getElementById("feeds")
+  };
+
+  function select(key) {
+    const d = data[key]; if (!d) return;
+    panel.role.textContent = d.role;
+    panel.title.textContent = d.title;
+    panel.desc.textContent = d.desc;
+    panel.feeds.innerHTML = d.feeds;
+    document.querySelectorAll(".node").forEach(n => n.classList.toggle("active", n.dataset.key === key));
+    document.querySelectorAll(".controls button").forEach(b => b.classList.toggle("active", b.dataset.key === key));
+  }
+
+  // ---- Sector modals ----
+  const modalData = {
+    dream: {
+      badge: "Entry Point", badgeColor: "#DC4E33", accent: "#DC4E33",
+      title: "Media", subtitle: "The top of the funnel — where attention is captured.",
+      sections: [
+        { heading: "What it does", type: "p", body: "The Media sector is the storytelling and content engine that brings new audiences into the ecosystem." },
+        { heading: "Businesses", type: "biz", items: [
+          { id: "dream-media", name: "DreamMedia", tag: "The media business — click to see the org chart" }
+        ]},
+        { heading: "Feeds into", type: "p", body: "Media hands off engaged viewers to the B2B layer, where attention is converted into business relationships." },
+        { heading: "DreamPoints earned here", type: "dp", body: "Users earn DreamPoints by watching, sharing, and engaging with Media content." },
+        { heading: "10% to DreamerFund", type: "dp", body: "Every company in the Media sector donates <strong>10% of profits to DreamerFund</strong>." }
+      ]
+    },
+    help: {
+      badge: "Engagement Layer", badgeColor: "#E8C9B5", accent: "#E8C9B5",
+      title: "B2B", subtitle: "Where audiences become business relationships.",
+      sections: [
+        { heading: "What it does", type: "p", body: "The B2B layer converts attention generated by Media into deals, partnerships, and recurring revenue." },
+        { heading: "Businesses", type: "biz", items: [
+          { id: "help-helpbnk",       name: "HelpBnk",       tag: "Adam Moss (AJ) — CEO • click for org chart" },
+          { id: "help-dreamventures", name: "Dream Ventures", tag: "Jonny Davies — MD • click for org chart" }
+        ]},
+        { heading: "Feeds into", type: "p", body: "B2B passes engaged partners and a warmed-up community into Consumer, where loyalty turns into brand awareness." },
+        { heading: "DreamPoints earned here", type: "dp", body: "Users earn DreamPoints by activating relationships — referring partners, closing deals, and bringing business value into the loop." },
+        { heading: "10% to DreamerFund", type: "dp", body: "HelpBnk and Dream Ventures each donate <strong>10% of profits to DreamerFund</strong>. Group banking is overseen by Dirk Kollman (Group Head of Banking)." }
+      ]
+    },
+    merch: {
+      badge: "Brand Awareness & Loop-back", badgeColor: "#8B2A14", accent: "#8B2A14",
+      title: "Consumer", subtitle: "Where loyalty becomes brand awareness — and visibility loops back.",
+      sections: [
+        { heading: "What it does", type: "p", body: "The Consumer sector turns the engaged community into advocates. Its real power is the loop-back: people engaging with consumer products generate brand awareness that flows straight back into Media." },
+        { heading: "Businesses", type: "biz", items: [
+          { id: "merch-dreambrew",    name: "DreamBrew",      tag: "Robin Mehta — CEO • click for org chart" },
+          { id: "merch-dreamclothing", name: "Dream Clothing", tag: "J & A — Leads • click for org chart" }
+        ]},
+        { heading: "Where profits go", type: "dp", body: "Like every company in the flywheel, Consumer businesses donate <strong>10% of profits to DreamerFund</strong>." },
+        { heading: "Feeds into", type: "p", body: "Consumer closes the flywheel by feeding visibility, content, and word-of-mouth back into Media — making the next cycle bigger than the last." }
+      ]
+    }
+  };
+
+  // ---- Business detail data with org charts ----
+  const businessData = {
+    "dream-media": {
+      name: "DreamMedia", parent: "dream",
+      desc: "Hybrid Operating Company — runs as both an operating business with its own P&L and as a Group-level shared media service for the other companies.",
+      points: [
+        "Lead: Callum Church — DreamMedia CEO",
+        "Hybrid: own P&L + shared media service",
+        "Other companies use DreamMedia services (capacity, scope, internal cost via Group CFO)",
+        "Full revenue ownership under Revenue Squad",
+        "10% of profits to DreamerFund"
+      ],
+      orgChart: {
+        title: "DreamMedia — Org Chart",
+        topLead: { name: "Callum Church", role: "DreamMedia CEO" },
+        pods: [
+          {
+            title: "Operations",
+            lead: { name: "Bella", role: "Ops Lead" },
+            reports: [
+              { name: "Katie", role: "Producer" },
+              { name: "Clements", role: "HB Ops" }
+            ]
+          },
+          {
+            title: "Creative",
+            members: [
+              { name: "Dudley",    role: "Assassin" },
+              { name: "Thisath",   role: "SMM/Editor" },
+              { name: "Josh",      role: "Editor" },
+              { name: "Tom Orton", role: "SMM/Editor" },
+              { name: "Paul",      role: "SMM/Editor" },
+              { name: "Kyle",      role: "Editor" },
+              { name: "Joe",       role: "YT Manager" },
+              { name: "Ben H",     role: "Editor" },
+              { name: "Ben C",     role: "Copy" }
+            ]
+          }
+        ]
+      }
+    },
+    "help-helpbnk": {
+      name: "HelpBnk", parent: "help",
+      desc: "Community help platform. Activates the audience built by Media into a peer-to-peer network.",
+      points: [
+        "Lead: Adam Moss — HelpBnk CEO (Exec Board)",
+        "Full revenue ownership under Revenue Squad",
+        "Functional heads dual-report: company CEO for execution, group C-suite for policy",
+        "10% of profits to DreamerFund"
+      ],
+      orgChart: {
+        title: "HelpBnk — Org Chart",
+        tree: {
+          name: "Adam Moss", role: "HelpBnk CEO",
+          children: [
+                {
+                  name: "Adam Smith", role: "Chief Community Officer • UK • Community",
+                  children: [
+                    { name: "Phebe Suen", role: "Head of WebD & Community • HR • Community" },
+                    { name: "Holly Mann", role: "Head of Events • UK • Community" },
+                    { name: "Rich Hays",  role: "Community Liaison Manager • UK • Community" }
+                  ]
+                },
+                { name: "Guy Davis", role: "Chief Financial Officer • UK • Finance" },
+                {
+                  name: "Yordi de Kleijn", role: "Chief Technology Officer • UAE • Product",
+                  children: [
+                    {
+                      name: "Samir Nijenhuis", role: "Principal Engineer • UAE • Product",
+                      children: [
+                        { name: "Ryan Nguyen",      role: "React & Laravel Engineer • TBC • Product" },
+                        { name: "Milos Zarkovic",   role: "Full-Stack Developer • TBC • Product" },
+                        { name: "Emmanuel Atawodi", role: "Mobile Developer • NG • Product" }
+                      ]
+                    },
+                    {
+                      name: "Daisy Dong", role: "—",
+                      children: [{ name: "TBC", role: "—" }]
+                    }
+                  ]
+                },
+                { name: "Chloe Simon",   role: "—" },
+                {
+                  name: "Guy Parsonage", role: "Group Head of International Growth",
+                  children: [{ name: "Rajah Alaeddine", role: "—" }]
+                },
+                {
+                  name: "Adrien Hastert", role: "—",
+                  children: [
+                    { name: "Lucas Cox",          role: "—" },
+                    { name: "Mauricio Bañados",   role: "—" },
+                    { name: "Thomas Ray Dobson",  role: "—" },
+                    { name: "Alex Ashen",         role: "—" },
+                    { name: "Philip Sogn Biskop", role: "—" }
+                  ]
+                },
+                {
+                  name: "Callum Church", role: "Group CCO",
+                  children: [{
+                    name: "Clemens Schneider", role: "—",
+                    children: [{ name: "Paul Ruelland", role: "—" }]
+                  }]
+                },
+                {
+                  name: "Tobias Allen", role: "Group CMO",
+                  children: [{ name: "James Berry", role: "—" }]
+                }
+          ]
+        }
+      }
+    },
+    "help-dreamventures": {
+      name: "Dream Ventures", parent: "help",
+      desc: "The investment and ventures arm — backing founders and building new businesses inside the group.",
+      points: [
+        "Lead: Jonny Davies — Group CRO & CIO",
+        "Full revenue ownership under Revenue Squad",
+        "Pipeline can include businesses funded by DreamerFund",
+        "10% of profits to DreamerFund"
+      ],
+      orgChart: { title: "Dream Ventures — Org Chart", rows: [
+        [{ name: "Jonny Davies", role: "MD • Group CRO & CIO" }],
+        [
+          { name: "—", role: "Head of Investments" },
+          { name: "—", role: "Head of Ventures" },
+          { name: "—", role: "Head of Platform" }
+        ],
+        [
+          { name: "—", role: "Principal" },
+          { name: "—", role: "Associate" },
+          { name: "—", role: "Venture Lead" },
+          { name: "—", role: "Platform Lead" }
+        ]
+      ]}
+    },
+    "merch-dreambrew": {
+      name: "DreamBrew", parent: "merch",
+      desc: "Ready-to-drink coffee cans — a consumer product you can grab, share, and spot in the wild.",
+      points: [
+        "Lead: Robin Mehta — DreamBrew CEO (Exec Board)",
+        "Secondary & tertiary revenue under Revenue Squad (core product sales stay with the company)",
+        "Every can drunk in public is brand awareness for Media",
+        "10% of profits to DreamerFund"
+      ],
+      orgChart: { title: "DreamBrew — Org Chart", rows: [
+        [{ name: "Robin Mehta", role: "DreamBrew CEO" }],
+        [
+          { name: "—", role: "Head of Product" },
+          { name: "—", role: "Head of Supply Chain" },
+          { name: "—", role: "Head of Sales" },
+          { name: "—", role: "Revenue Lead (Revenue Squad)" }
+        ],
+        [
+          { name: "—", role: "Product Developer" },
+          { name: "—", role: "Ops Manager" },
+          { name: "—", role: "Retail Manager" },
+          { name: "—", role: "DTC Marketer" }
+        ]
+      ]}
+    },
+    "merch-dreamclothing": {
+      name: "Dream Clothing", parent: "merch",
+      desc: "The apparel line — wearable brand awareness that walks out the door.",
+      points: [
+        "Lead: J & A",
+        "Secondary & tertiary revenue under Revenue Squad (core clothing sales stay with the company)",
+        "Wearers are walking brand awareness for Media",
+        "10% of profits to DreamerFund"
+      ],
+      orgChart: { title: "Dream Clothing — Org Chart", rows: [
+        [{ name: "J & A", role: "Co-Leads" }],
+        [
+          { name: "—", role: "Head of Design" },
+          { name: "—", role: "Head of Production" },
+          { name: "—", role: "Head of E-commerce" },
+          { name: "—", role: "Revenue Lead (Revenue Squad)" }
+        ],
+        [
+          { name: "—", role: "Designer" },
+          { name: "—", role: "Production Manager" },
+          { name: "—", role: "Store Manager" },
+          { name: "—", role: "Fulfillment Lead" }
+        ]
+      ]}
+    }
+  };
+
+  // ---- Center orbs ----
+  const centerData = {
+    dreampoints: {
+      badge: "Loyalty Currency", badgeColor: "#E8D0A0", accent: "#E8D0A0",
+      title: "DreamPoints", subtitle: "The reward layer that runs through the whole flywheel.",
+      sections: [
+        { heading: "What it is", type: "p", body: "DreamPoints are the loyalty and reward currency. Earned at every transition between sectors and redeemable across the ecosystem." },
+        { heading: "How you earn", type: "list", items: [
+          "Watch, share, and engage with Media content",
+          "Refer partners and activate relationships in B2B",
+          "Buy, wear, and share Consumer products"
+        ]},
+        { heading: "Why it matters", type: "p", body: "Every interaction compounds — the more people engage, the more the whole flywheel accelerates." }
+      ]
+    },
+    dreamerfund: {
+      badge: "Founder Fund", badgeColor: "#DC4E33", accent: "#DC4E33",
+      title: "DreamerFund", subtitle: "Where 10% of every company's profits become capital for new founders.",
+      sections: [
+        { heading: "What it is", type: "p", body: "DreamerFund is the community-backed fund that helps people start their own business." },
+        { heading: "How it's funded", type: "list", items: [
+          "Every company in the flywheel donates 10% of profits",
+          "DreamMedia, HelpBnk, Dream Ventures, DreamBrew, Dream Clothing — all contribute",
+          "The bigger the flywheel, the bigger the fund",
+          "Mission and monetization scale together"
+        ]},
+        { heading: "Who it helps", type: "p", body: "Aspiring founders, especially from the community built by Media and HelpBnk. Can also feed back into DreamVentures as investment pipeline." }
+      ]
+    }
+  };
+
+  // ---- Dream Inc. ----
+  const dreamIncData = {
+    badge: "Parent Company", badgeColor: "#DC4E33", accent: "#E8D0A0",
+    title: "Dream Inc.", subtitle: "Parent holding company. Five operating companies sit beneath, each with its own P&L, leadership, and day-to-day autonomy.",
+    desc: "Dream Inc. is the parent holding company. Five operating companies sit beneath it: Dream Ventures, HelpBnk, Dream Clothing, DreamMedia, DreamBrew. Two cross-company units exist at group level: the Revenue Squad (led by Group CRO Jonny Davies) and the Advisory Board (Piers Linney, Nandos Georg, others TBC), which reports to the Group CEO.",
+    orgChart: { title: "Dream Inc. — Group Org Chart", rows: [
+      [{ name: "Simon Squibb", role: "Group Chairman" }],
+      [{ name: "Jack Whettingsteel", role: "Group CEO" }],
+      [
+        { name: "Callum Church",   role: "Group CCO • DreamMedia Co-lead" },
+        { name: "Jonny Davies",    role: "Group CRO & CIO • Dream Ventures Lead" },
+        { name: "Tobias Allen",    role: "Group CMO" },
+        { name: "Guy Davies",      role: "Group CFO" },
+        { name: "David Lynch",     role: "Group CTO & COO" },
+        { name: "Guy Parsonage",   role: "Group Head of International Growth" },
+        { name: "Dirk Kollman",    role: "Group Head of Banking" },
+        { name: "Adam Moss (AJ)",  role: "HelpBnk CEO" },
+        { name: "Robin Mehta",     role: "DreamBrew CEO" },
+        { name: "J & A",           role: "Dream Clothing Leads" }
+      ]
+    ]},
+    advisoryBoard: [
+      { name: "Piers Linney",  role: "Advisor" },
+      { name: "Nandos Georg",  role: "Advisor" },
+      { name: "—",             role: "TBC" }
+    ]
+  };
+
+  const modalEls = {
+    backdrop: document.getElementById("modal-backdrop"),
+    modal: document.getElementById("modal"),
+    badge: document.getElementById("modal-badge"),
+    title: document.getElementById("modal-title"),
+    subtitle: document.getElementById("modal-subtitle"),
+    body: document.getElementById("modal-body"),
+    close: document.getElementById("modal-close")
+  };
+
+  function openModal(key) {
+    const d = modalData[key]; if (!d) return;
+    clearInterval(cycle);
+    modalEls.badge.textContent = d.badge;
+    modalEls.badge.style.background = d.badgeColor;
+    modalEls.title.textContent = d.title;
+    modalEls.subtitle.textContent = d.subtitle;
+
+    let html = "";
+    d.sections.forEach(s => {
+      html += `<h3>${s.heading}</h3>`;
+      if (s.type === "p") html += `<p>${s.body}</p>`;
+      else if (s.type === "list") html += "<ul>" + s.items.map(i => `<li style="--accent:${d.accent}">${i}</li>`).join("") + "</ul>";
+      else if (s.type === "dp") html += `<div class="dp-row"><div class="coin">DP</div><div class="copy">${s.body}</div></div>`;
+      else if (s.type === "biz") {
+        html += `<p style="color:var(--muted);font-size:12px;margin:-4px 0 10px;">Click a business to drill in →</p>`;
+        html += `<div class="biz-grid">` + s.items.map(b =>
+          `<button type="button" class="biz-card" data-biz="${b.id}" style="--accent:${d.accent}">
+             <div class="biz-name">${b.name}</div>
+             <div class="biz-tag">${b.tag}</div>
+           </button>`).join("") + `</div>`;
+      }
+    });
+    modalEls.body.innerHTML = html;
+    modalEls.modal.classList.remove("org-mode", "wide-org");
+    modalEls.body.querySelectorAll(".biz-card").forEach(card => card.addEventListener("click", () => openBusiness(card.dataset.biz)));
+    modalEls.backdrop.classList.add("open");
+    select(key);
+  }
+
+  function openBusiness(bizId) {
+    const b = businessData[bizId]; if (!b) return;
+    const parent = modalData[b.parent]; if (!parent) return;
+    clearInterval(cycle);
+    modalEls.badge.textContent = parent.title;
+    modalEls.badge.style.background = parent.badgeColor;
+    modalEls.title.textContent = b.name;
+    modalEls.subtitle.textContent = b.desc;
+
+    let html = "";
+    html += `<button type="button" class="modal-back" id="biz-back">← Back to ${parent.title}</button>`;
+    html += `<h3>What this business does</h3>`;
+    html += "<ul>" + b.points.map(p => `<li style="--accent:${parent.accent}">${p}</li>`).join("") + "</ul>";
+    html += `<h3>Where it sits in the flywheel</h3>`;
+    html += `<p>Part of <strong style="color:${parent.accent}">${parent.title}</strong> — ${parent.subtitle.toLowerCase()}</p>`;
+    if (b.orgChart) html += `<button type="button" class="org-button" id="biz-org">View org chart →</button>`;
+    modalEls.body.innerHTML = html;
+    modalEls.modal.classList.remove("org-mode", "wide-org");
+
+    document.getElementById("biz-back").addEventListener("click", () => openModal(b.parent));
+    if (b.orgChart) document.getElementById("biz-org").addEventListener("click", () => openOrgChart(bizId));
+    modalEls.backdrop.classList.add("open");
+  }
+
+  function openOrgChart(bizId) {
+    const b = businessData[bizId]; if (!b || !b.orgChart) return;
+    const parent = modalData[b.parent];
+    clearInterval(cycle);
+    modalEls.badge.textContent = b.name;
+    modalEls.badge.style.background = parent.badgeColor;
+    modalEls.title.textContent = b.orgChart.title;
+    modalEls.subtitle.textContent = "How the team is structured.";
+
+    const card = (p) => `<div class="org-card"><div class="org-name">${p.name}</div><div class="org-role">${p.role}</div></div>`;
+
+    let chart = "";
+    if (b.orgChart.tree) {
+      // Department-cluster view: root at top, then a grid of branch cards
+      const root = b.orgChart.tree;
+      // Recursively render a person + their nested reports as an indented list
+      const renderReports = (children, depth = 1) => {
+        if (!children || !children.length) return "";
+        return `<ul class="cluster-list depth-${depth}">` + children.map(c =>
+          `<li class="cluster-item">
+             <div class="cluster-name">${c.name}</div>
+             ${c.role && c.role !== "—" ? `<div class="cluster-role">${c.role}</div>` : ""}
+             ${renderReports(c.children, depth + 1)}
+           </li>`
+        ).join("") + `</ul>`;
+      };
+
+      let html = `<div class="cluster-wrap org-chart-top">`;
+      // CEO header
+      html += `<div class="cluster-ceo">
+        <div class="org-name">${root.name}</div>
+        <div class="org-role">${root.role}</div>
+      </div>`;
+      // Connector
+      html += `<div class="cluster-stem"></div>`;
+      // Grid of department cards
+      html += `<div class="cluster-grid">`;
+      (root.children || []).forEach(branch => {
+        html += `<div class="cluster-card">
+          <div class="cluster-head">
+            <div class="cluster-name">${branch.name}</div>
+            ${branch.role && branch.role !== "—" ? `<div class="cluster-role">${branch.role}</div>` : ""}
+          </div>
+          ${renderReports(branch.children)}
+        </div>`;
+      });
+      html += `</div></div>`;
+      chart = html;
+    } else if (b.orgChart.pods) {
+      const oc = b.orgChart;
+      chart = `<div class="pods-wrap org-chart-top">`;
+      if (oc.topLead) chart += `<div class="top-lead">${card(oc.topLead)}</div>`;
+      chart += `<div class="pods-row">`;
+      oc.pods.forEach(pod => {
+        const isFlat = !!pod.members;
+        chart += `<div class="pod ${isFlat ? "flat-pod" : ""}">`;
+        chart += `<div class="pod-title">${pod.title}</div>`;
+        if (isFlat) {
+          // flat pod: all members on one horizontal level
+          chart += `<div class="pod-members">` + pod.members.map(card).join("") + `</div>`;
+        } else {
+          if (pod.lead) chart += card(pod.lead);
+          if (pod.reports && pod.reports.length) {
+            chart += `<div class="pod-reports">` + pod.reports.map(card).join("") + `</div>`;
+          }
+        }
+        chart += `</div>`;
+      });
+      chart += `</div></div>`;
+    } else {
+      chart = `<div class="org-chart org-chart-top">`;
+      b.orgChart.rows.forEach(row => {
+        chart += `<div class="org-row">`;
+        row.forEach(p => chart += card(p));
+        chart += `</div>`;
+      });
+      chart += `</div>`;
+    }
+
+    let html = chart + `<button type="button" class="modal-back org-back-bottom" id="org-back">← Back to ${b.name}</button>`;
+    modalEls.body.innerHTML = html;
+    modalEls.modal.classList.add("org-mode");
+    if (b.orgChart.pods || b.orgChart.tree) modalEls.modal.classList.add("wide-org");
+    else modalEls.modal.classList.remove("wide-org");
+    modalEls.backdrop.classList.add("open");
+    document.getElementById("org-back").addEventListener("click", () => openBusiness(bizId));
+  }
+
+  function openCenter(key) {
+    const d = centerData[key]; if (!d) return;
+    clearInterval(cycle);
+    modalEls.badge.textContent = d.badge;
+    modalEls.badge.style.background = d.badgeColor;
+    modalEls.title.textContent = d.title;
+    modalEls.subtitle.textContent = d.subtitle;
+
+    let html = "";
+    d.sections.forEach(s => {
+      html += `<h3>${s.heading}</h3>`;
+      if (s.type === "p") html += `<p>${s.body}</p>`;
+      else if (s.type === "list") html += "<ul>" + s.items.map(i => `<li style="--accent:${d.accent}">${i}</li>`).join("") + "</ul>";
+    });
+    modalEls.body.innerHTML = html;
+    modalEls.modal.classList.remove("org-mode", "wide-org");
+    modalEls.backdrop.classList.add("open");
+  }
+
+  function openDreamInc() {
+    clearInterval(cycle);
+    const d = dreamIncData;
+    modalEls.badge.textContent = d.badge;
+    modalEls.badge.style.background = d.badgeColor;
+    modalEls.title.textContent = d.title;
+    modalEls.subtitle.textContent = d.subtitle;
+
+    let html = "";
+    html += `<button type="button" class="org-button" id="di-org">View org chart →</button>`;
+    html += ` <button type="button" class="share-button" id="di-share">🔗 Share link</button>`;
+    html += `<h3>What it is</h3><p>${d.desc}</p>`;
+    html += `<h3>Operating Companies (5)</h3>`;
+    html += "<ul>" + [
+      "<strong>DreamMedia</strong> — Jack Whettingsteel & Callum Church (hybrid op-co + shared service)",
+      "<strong>HelpBnk</strong> — Adam Moss (AJ), CEO",
+      "<strong>Dream Ventures</strong> — Jonny Davies, MD",
+      "<strong>DreamBrew</strong> — Robin Mehta, CEO",
+      "<strong>Dream Clothing</strong> — J & A, Co-Leads"
+    ].map(i => `<li style="--accent:${d.accent}">${i}</li>`).join("") + "</ul>";
+    html += `<h3>Cross-Company Units (group level)</h3>`;
+    html += "<ul>" + [
+      "<strong>Revenue Squad</strong> — Aligns and grows revenue across companies. Lead: Jonny Davies (Group CRO)",
+      "<strong>Advisory Board</strong> — Piers Linney, Nandos Georg, more TBC. Reports to Group CEO; counsel only, no binding authority"
+    ].map(i => `<li style="--accent:${d.accent}">${i}</li>`).join("") + "</ul>";
+    html += `<h3>Where the money flows</h3>`;
+    html += `<div class="dp-row"><div class="coin">DP</div><div class="copy"><strong>DreamerFund</strong> is funded by 10% of every operating company's profits — capital for the next generation of founders.</div></div>`;
+    modalEls.body.innerHTML = html;
+    modalEls.modal.classList.remove("org-mode", "wide-org");
+    modalEls.backdrop.classList.add("open");
+    document.getElementById("di-org").addEventListener("click", openDreamIncOrg);
+    document.getElementById("di-share").addEventListener("click", shareFlywheel);
+  }
+
+  function openDreamIncOrg() {
+    const d = dreamIncData;
+    clearInterval(cycle);
+    modalEls.badge.textContent = d.title;
+    modalEls.badge.style.background = d.badgeColor;
+    modalEls.title.textContent = d.orgChart.title;
+    modalEls.subtitle.textContent = "How the holding company is structured.";
+
+    let mainOrg = `<div class="org-chart org-chart-top dream-inc-org">`;
+    d.orgChart.rows.forEach(row => {
+      mainOrg += `<div class="org-row">`;
+      row.forEach(p => mainOrg += `<div class="org-card"><div class="org-name">${p.name}</div><div class="org-role">${p.role}</div></div>`);
+      mainOrg += `</div>`;
+    });
+    mainOrg += `</div>`;
+
+    let advisory = "";
+    if (d.advisoryBoard && d.advisoryBoard.length) {
+      advisory = `<aside class="advisory-cluster">
+        <div class="advisory-title">Advisory Board</div>
+        <div class="advisory-sub">Reports to Group CEO • counsel only</div>` +
+        d.advisoryBoard.map(p =>
+          `<div class="advisory-card"><div class="adv-name">${p.name}</div><div class="adv-role">${p.role}</div></div>`
+        ).join("") +
+      `</aside>`;
+    }
+
+    let html = `<div class="di-layout"><div class="di-main">${mainOrg}</div>${advisory}</div>`;
+    html += `<button type="button" class="modal-back org-back-bottom" id="di-org-back">← Back to Dream Inc.</button>`;
+    modalEls.body.innerHTML = html;
+    modalEls.modal.classList.add("org-mode", "wide-org");
+    modalEls.backdrop.classList.add("open");
+    document.getElementById("di-org-back").addEventListener("click", openDreamInc);
+  }
+
+  async function shareFlywheel(ev) {
+    const btn = ev.currentTarget;
+    const url = window.location.href;
+    const shareData = { title: "Dream Inc. Flywheel", text: "Dream Inc. — the flywheel that powers Media, B2B, and Consumer.", url };
+    try {
+      if (navigator.share) { await navigator.share(shareData); return; }
+      await navigator.clipboard.writeText(url);
+      const original = btn.innerHTML;
+      btn.innerHTML = "✓ Link copied";
+      btn.classList.add("copied");
+      setTimeout(() => { btn.innerHTML = original; btn.classList.remove("copied"); }, 1800);
+    } catch (e) {
+      window.prompt("Copy this link:", url);
+    }
+  }
+
+  function closeModal() { modalEls.backdrop.classList.remove("open"); }
+  modalEls.close.addEventListener("click", closeModal);
+  modalEls.backdrop.addEventListener("click", e => { if (e.target === modalEls.backdrop) closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+  // Click handlers
+  document.querySelectorAll(".node").forEach(n => n.addEventListener("click", () => openModal(n.dataset.key)));
+  document.querySelectorAll(".earn").forEach(e => e.addEventListener("click", () => select(e.dataset.key)));
+  document.querySelectorAll(".center-orb").forEach(o => o.addEventListener("click", () => openCenter(o.dataset.key)));
+  document.querySelectorAll(".controls button").forEach(b => b.addEventListener("click", () => openModal(b.dataset.key)));
+  document.getElementById("parent-card").addEventListener("click", openDreamInc);
+
+  // Auto-cycle
+  const order = ["dream", "help", "merch"];
+  let i = 0;
+  select(order[0]);
+  const cycle = setInterval(() => { i = (i + 1) % order.length; select(order[i]); }, 3500);
+  ["click", "mousemove", "keydown"].forEach(ev => document.addEventListener(ev, () => clearInterval(cycle), { once: true }));
+</script>
+</body>
+</html>
